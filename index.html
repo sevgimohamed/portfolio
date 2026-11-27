@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Sevgi – The Other Side</title>
+<meta name="description" content="Portfolio of Sevgi, Media Informatics at LMU Munich – with a second, personal side.">
+<style>
+/* Farben als Variablen: Welt 1 grau, Welt 2 bunt */
+:root{
+  --warmgrau:#D9D6D0; --steingrau:#B5B0A8; --text:#3A3836;
+  --gelb:#D7F34A; --pink:#F0488F; --violett:#5B3CC4; --mint:#4FD1A5; --nacht:#1E1033;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--text);background:var(--warmgrau);line-height:1.55}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* ---------- Welt 1 ---------- */
+#welt1{min-height:100%;padding:0 6vw 64px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-weight:700}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500}
+.hero{padding:7vh 0 8vh;max-width:820px}
+.eyebrow{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+h1.gross{font-size:clamp(2.6rem,8vw,5rem);line-height:1.05;margin-bottom:24px}
+.hero p.text{font-size:1.2rem;max-width:620px;margin-bottom:36px}
+h2.abschnitt{font-size:1.8rem;margin:56px 0 20px}
+.karten1{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.projekt{background:var(--steingrau);border-radius:16px;padding:24px}
+.projekt h3{font-size:1.3rem;margin-bottom:8px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding:0;list-style:none}
+.tags li{border:1.5px solid var(--text);border-radius:99px;padding:2px 12px;font-size:.9rem}
+.kontakt a,.kontakt span{display:inline-block;margin:0 10px 10px 0;padding:10px 20px;border:2px solid var(--text);border-radius:99px;text-decoration:none;font-weight:700}
+
+/* Kleine Überschriften und Rezeptliste */
+h3.klein{font-size:1.1rem;margin:18px 0 4px}
+.karte h3.rezept{font-family:"Caveat",cursive;font-size:1.9rem;margin-bottom:4px}
+.zutaten{margin:0;padding-left:1.2em;font-size:1.1rem}
+
+.film{background:#fff;color:var(--nacht);display:grid;gap:20px}
+.film-video video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;background:#000}
+.karte img.breit{aspect-ratio:16/9;margin:16px 0 0}
+@media (min-width:1000px){.film{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:center}}
+/* Der Schlüssel-Button (eigene Form: Blüte mit Knopflöchern) */
+.schluessel{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:8px 26px 8px 14px;
+  background:var(--text);color:var(--gelb);border:0;border-radius:99px;cursor:pointer;
+  font:600 1.15rem "Fredoka",system-ui,sans-serif}
+.schluessel svg{width:64px;height:30px;flex:none}
+.schluessel:hover{background:#222}
+
+/* ---------- Welt 2 ---------- */
+/* liegt über Welt 1; wird erst sichtbar, wenn der Schlüssel den Bildschirm füllt */
+#welt2{position:fixed;inset:0;overflow-y:auto;background:var(--nacht);color:#fff;
+  font-family:"Fredoka",system-ui,sans-serif;padding:0 6vw 80px;visibility:hidden}
+#welt2.offen{visibility:visible}
+/* der große drehende Schlüssel für den Wechsel */
+#flug{position:fixed;inset:0;z-index:50;pointer-events:none;perspective:900px;overflow:hidden;display:none}
+#flug svg{position:absolute;left:0;top:0;width:230px;height:106px;transform-origin:53px 53px;will-change:transform}
+#welt2 .nav{color:var(--gelb)}
+.zurueck{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 20px;background:none;
+  color:var(--mint);border:2px solid var(--mint);border-radius:99px;cursor:pointer;font:500 1rem "Fredoka",system-ui,sans-serif}
+.zurueck svg{width:34px;height:16px}
+.deko{position:absolute;border-radius:50%;pointer-events:none}
+#welt2 .inhalt{position:relative}
+h1.bunt{font-weight:600;font-size:clamp(2.6rem,8vw,5.5rem);line-height:1.05;color:var(--pink);max-width:900px;margin-top:6vh}
+.hand{font-family:"Caveat",cursive;font-weight:700;font-size:2rem;color:var(--gelb);margin:10px 0 18px}
+.intro{max-width:620px;font-size:1.2rem}
+.karten2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:48px}
+.karte{border-radius:28px;padding:28px;color:var(--nacht)}
+.karte h2{font-size:2rem;font-weight:600;margin-bottom:6px}
+.karte .akzent{font-family:"Caveat",cursive;font-weight:700;font-size:1.9rem;line-height:1.1;margin-bottom:12px}
+.karte img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block;margin-bottom:16px}
+.karte p{font-size:1.1rem}
+.sport{background:var(--gelb)} .backen{background:var(--pink)} .zeichnen{background:var(--mint)}
+.comic{background:var(--violett);color:#fff}
+.comic .akzent{color:var(--gelb)}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.galerie img{aspect-ratio:1;margin:0;border-radius:10px}
+.fuss{font-family:"Caveat",cursive;font-weight:700;font-size:1.8rem;color:var(--gelb);margin-top:56px}
+
+@media (max-width:640px){.nav ul{display:none}.deko{opacity:.35!important;transform:scale(.5);transform-origin:top right}}
+</style>
+</head>
+<body>
+
+<!-- Wiederverwendbare Schlüssel-Form: 8 Blütenblätter, Knopflöcher, Schaft und zwei Zähne -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="schluessel" viewBox="0 0 230 106">
+    <g fill="#F0488F">
+      <circle cx="53" cy="14" r="14"/><circle cx="92" cy="30" r="14"/><circle cx="108" cy="53" r="14"/>
+      <circle cx="92" cy="76" r="14"/><circle cx="53" cy="92" r="14"/><circle cx="14" cy="76" r="14"/>
+      <circle cx="-2" cy="53" r="14" transform="translate(4 0)"/><circle cx="14" cy="30" r="14"/>
+      <circle cx="53" cy="53" r="34"/>
+      <rect x="100" y="44" width="130" height="18" rx="4"/>
+      <rect x="190" y="60" width="14" height="30" rx="3"/><rect x="212" y="60" width="14" height="22" rx="3"/>
+    </g>
+    <g fill="#3A3836"><circle cx="43" cy="43" r="5"/><circle cx="63" cy="43" r="5"/><circle cx="43" cy="63" r="5"/><circle cx="63" cy="63" r="5"/></g>
+  </symbol>
+</svg>
+
+<!-- ================= WELT 1 ================= -->
+<main id="welt1">
+  <header class="nav">
+    <span>Sevgi</span>
+    <nav aria-label="Main menu"><ul>
+      <li><a href="#ueber">About</a></li><li><a href="#studium">Studies</a></li>
+      <li><a href="#skills">Skills</a></li><li><a href="#projekte">Projects</a></li><li><a href="#kontakt">Contact</a></li>
+    </ul></nav>
+  </header>
+
+  <section class="hero" id="ueber">
+    <p class="eyebrow">Media Informatics · LMU Munich</p>
+    <h1 class="gross">Hi, I'm Sevgi.</h1>
+    <p class="text">I study Media Informatics and I like to program, try out new things and learn quickly.</p>
+    <button class="schluessel" id="auf" type="button" aria-controls="welt2" aria-expanded="false">
+      <svg aria-hidden="true"><use href="#schluessel"/></svg>Open the personal side
+    </button>
+  </section>
+
+  <section id="studium">
+    <h2 class="abschnitt">Studies</h2>
+    <p>Media Informatics at LMU Munich (since October 2025).</p>
+  </section>
+
+  <section id="skills">
+    <h2 class="abschnitt">Skills</h2>
+    <h3 class="klein">Programming</h3>
+    <ul class="tags"><li>Java</li><li>JavaScript</li><li>Haskell</li><li>HTML</li><li>CSS</li><li>Processing</li></ul>
+    <h3 class="klein">Languages</h3>
+    <ul class="tags"><li>Arabic</li><li>English</li><li>German</li></ul>
+  </section>
+
+  <section id="projekte">
+    <h2 class="abschnitt">Projects</h2>
+    <div class="karten1">
+      <article class="projekt"><h3>Love Letter</h3><p>The card game Love Letter, built by myself in Java.</p>
+        <ul class="tags"><li>Java</li><li>Game logic</li></ul></article>
+      <article class="projekt"><h3>The Other Side</h3><p>This website: designed in Figma, built with HTML, CSS and JavaScript.</p>
+        <ul class="tags"><li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></article>
+    </div>
+  </section>
+
+  <section id="kontakt" class="kontakt">
+    <h2 class="abschnitt">Contact</h2>
+    <a href="https://gitlab.com/mostafaramadanmohamed">GitLab</a><a href="mailto:sevgiihab@gmail.com">Email</a>
+  </section>
+</main>
+
+<!-- ================= WELT 2 ================= -->
+<div id="flug" aria-hidden="true"><svg viewBox="0 0 230 106"><use href="#schluessel"/></svg></div>
+<div id="welt2" aria-hidden="true" inert>
+  <div class="deko" style="width:520px;height:520px;background:var(--violett);opacity:.5;right:-120px;top:60px"></div>
+  <div class="deko" style="width:130px;height:130px;background:var(--gelb);right:8vw;top:520px"></div>
+  <div class="deko" style="width:64px;height:64px;background:var(--pink);right:24vw;top:300px"></div>
+  <div class="inhalt">
+    <header class="nav">
+      <span>Sevgi</span>
+      <button class="zurueck" id="zu" type="button">
+        <svg aria-hidden="true"><use href="#schluessel"/></svg>Back to the grey world
+      </button>
+    </header>
+
+    <h1 class="bunt">Welcome to the other side</h1>
+    <p class="hand">this is where the rest of me lives</p>
+    <p class="intro">Besides studying, you can find me on the tennis court, in the kitchen, or with a pencil and a brush, or behind a camera.</p>
+
+    <div class="karten2">
+      <article class="karte sport">
+        <h2>Sport</h2><p class="akzent">Tennis, padel, pickleball</p>
+        <img src="bilder/sport.jpg" alt="Me walking across a blue indoor tennis court with a racket in my hand.">
+        <p>On the court I switch off. I like tennis best, but padel and pickleball are always fun too.</p>
+        <div class="galerie"><img src="bilder/kind.jpg" alt="Me as a child on a clay court."></div>
+      </article>
+      <article class="karte backen">
+        <h2>Cooking and Baking</h2><p class="akzent">anything tasty</p>
+        <img src="bilder/backen.jpg" alt="Homemade brownies topped with Lotus biscuits on baking paper.">
+        <h3 class="rezept">My brownies</h3>
+        <ul class="zutaten">
+          <li>175 g butter</li><li>1 cup sugar</li><li>3/4 cup flour</li><li>1/4 cup cocoa powder</li>
+          <li>some sea salt</li><li>1 teaspoon vanilla</li><li>2 eggs</li>
+        </ul>
+      </article>
+      <article class="karte zeichnen">
+        <h2>Drawing and Painting</h2><p class="akzent">pencil, charcoal, colour</p>
+        <img src="bilder/zeichnen.jpg" alt="My colourful poster: a head full of things I like, surrounded by thick black letters.">
+        <p>Sketches, charcoal and watercolours. A few studies:</p>
+        <div class="galerie">
+          <img src="bilder/img_7992.jpg" alt="Charcoal sketches of a series of movements.">
+          <img src="bilder/img_7083.jpg" alt="Pencil study of a bust with curly hair.">
+          <img src="bilder/img_7014.jpg" alt="Pencil sketch of a statue next to the real statue in a museum.">
+        </div>
+      </article>
+      <article class="karte comic">
+        <h2>My First Comic</h2><p class="akzent">Fan art: Invincible</p>
+        <img src="bilder/comic.jpg" alt="A hand-drawn comic page in pencil and pens, fan art of the series Invincible.">
+        <p>My practice piece for my first own comic. A story of my own is coming.</p>
+      </article>
+      <article class="karte film">
+        <div class="film-video">
+          <video src="bilder/konzert.mp4" poster="bilder/konzert.jpg" autoplay muted loop playsinline aria-label="Short clip of a concert: beams of white light shooting out above a crowd with raised hands."></video>
+        </div>
+        <div class="film-text">
+          <h2>Photos, Videos and Short Films</h2><p class="akzent">my plan: make my own short films</p>
+          <p>I love taking photos and videos, and I want to make short films one day. Here are a few of my takes.</p>
+          <img class="breit" src="bilder/bucht.jpg" alt="A bay at dusk seen through pine trees, with sailboats on dark blue water and lights along the shore.">
+        </div>
+      </article>
+    </div>
+    <p class="fuss">thanks for stopping by</p>
+  </div>
+</div>
+
+<script>
+// Elemente holen
+var welt1 = document.getElementById('welt1');
+var welt2 = document.getElementById('welt2');
+var flug = document.getElementById('flug');
+var schluessel = flug.querySelector('svg');
+var auf = document.getElementById('auf');
+var zu = document.getElementById('zu');
+var wenigBewegung = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var laeuft = false; // verhindert Doppelklicks während der Animation
+
+// Mitte des kleinen Schlüssel-Symbols im Button (dort startet der große Schlüssel)
+function startpunkt(button) {
+  var box = button.querySelector('svg').getBoundingClientRect();
+  return { x: box.left + box.width * 53 / 230, y: box.top + box.height / 2, breite: box.width };
+}
+
+// Schlüssel dreht sich und wird dabei größer (rein = true) oder kleiner (rein = false)
+function schluesselFlug(button, rein, beiBedeckt) {
+  var start = startpunkt(button);
+  var klein = start.breite / 230;          // Größe des Button-Symbols
+  var gross = 45;                          // so groß, dass er den ganzen Bildschirm füllt
+  var mitteX = window.innerWidth / 2, mitteY = window.innerHeight / 2;
+  var posKlein = 'translate(' + (start.x - 53) + 'px,' + (start.y - 53) + 'px)';
+  var posGross = 'translate(' + (mitteX - 53) + 'px,' + (mitteY - 53) + 'px)';
+  var vorher = posKlein + ' rotateY(0deg) rotateZ(0deg) scale(' + klein + ')';
+  var nachher = posGross + ' rotateY(720deg) rotateZ(-25deg) scale(' + gross + ')';
+  var schritte = rein ? [{ transform: vorher }, { transform: nachher }]
+                      : [{ transform: nachher }, { transform: vorher }];
+  flug.style.display = 'block';
+  var anim = schluessel.animate(schritte, { duration: 1400, easing: rein ? 'ease-in' : 'ease-out', fill: 'forwards' });
+  anim.onfinish = function () { beiBedeckt(); flug.style.display = 'none'; anim.cancel(); laeuft = false; };
+  return anim;
+}
+
+// Welt umschalten (ohne Animation)
+function zeigeWelt2() {
+  welt2.classList.add('offen'); welt2.removeAttribute('inert'); welt2.setAttribute('aria-hidden', 'false');
+  welt1.setAttribute('inert', ''); auf.setAttribute('aria-expanded', 'true');
+  welt2.scrollTop = 0; zu.focus({ preventScroll: true });
+}
+function zeigeWelt1() {
+  welt2.classList.remove('offen'); welt2.setAttribute('inert', ''); welt2.setAttribute('aria-hidden', 'true');
+  welt1.removeAttribute('inert'); auf.setAttribute('aria-expanded', 'false');
+  auf.focus({ preventScroll: true });
+}
+
+function oeffnen() {
+  if (laeuft) return;
+  if (wenigBewegung) { zeigeWelt2(); return; }
+  laeuft = true;
+  // Hinweis: Welt 2 erscheint erst, wenn der Schlüssel den Bildschirm füllt (am Ende der Animation)
+  schluesselFlug(auf, true, zeigeWelt2);
+}
+function schliessen() {
+  if (laeuft) return;
+  if (wenigBewegung) { zeigeWelt1(); return; }
+  laeuft = true;
+  zeigeWelt1();                       // Welt 1 liegt schon bereit, der Schlüssel schrumpft darüber
+  schluesselFlug(auf, false, function () {});
+}
+auf.addEventListener('click', oeffnen);
+zu.addEventListener('click', schliessen);
+// Escape geht auch zurück
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && welt2.classList.contains('offen')) schliessen();
+});
+</script>
+</body>
+</html>
